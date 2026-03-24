@@ -83,7 +83,7 @@ const (
 
 	minimumPremiumShareSize   = 100 // GB
 	minimumPremiumV2ShareSize = 32  // GB
-	// Minimum size of Azure Premium Files is 100GiB, and PremiumV2 Files is 32GiB.
+	// Minimum size of Azure Premium Files is 100GiB, and provisioned v2 Files (PremiumV2/StandardV2) is 32GiB.
 	// See https://docs.microsoft.com/en-us/azure/storage/files/storage-files-planning#provisioned-shares
 	defaultAzureFileQuota = 100
 	minimumAccountQuota   = 100 // GB

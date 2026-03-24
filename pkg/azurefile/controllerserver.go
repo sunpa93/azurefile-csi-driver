@@ -463,6 +463,10 @@ func (d *Driver) CreateVolume(ctx context.Context, req *csi.CreateVolumeRequest)
 	// use v2 account kind for v2 sku
 	if strings.Contains(strings.ToLower(sku), "v2") {
 		accountKind = string(armstorage.KindFileStorage)
+		if fileShareSize < minimumPremiumV2ShareSize {
+			klog.V(2).Infof("fileShareSize(%d) is less than minimumPremiumV2ShareSize(%d) for v2 sku(%s), using minimumPremiumV2ShareSize", fileShareSize, minimumPremiumV2ShareSize, sku)
+			fileShareSize = minimumPremiumV2ShareSize
+		}
 		if provisionedIops == nil {
 			provisionedIops = getDefaultIOPS(fileShareSize, sku)
 			klog.V(2).Infof("setting provisionedIops as %d", ptr.Deref(provisionedIops, 0))
